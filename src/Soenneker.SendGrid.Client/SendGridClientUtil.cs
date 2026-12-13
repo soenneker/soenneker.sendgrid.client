@@ -24,7 +24,8 @@ public sealed class SendGridClientUtil : ISendGridClientUtil
         _config = config;
         _logger = logger;
 
-        _client = new AsyncSingleton<SendGridClient>(CreateClient);
+        _client = new AsyncSingleton<SendGridClient>(this,
+            static (state, _) => new ValueTask<SendGridClient>(((SendGridClientUtil)state).CreateClient()));
     }
 
     private SendGridClient CreateClient()
