@@ -32,7 +32,8 @@ public sealed class SendGridClientUtil : ISendGridClientUtil
     {
         var apiKey = _config.GetStringStrict("SendGrid:ApiKey");
 
-        _logger.LogDebug("Connecting SendGrid client...");
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Connecting SendGrid client...");
 
         return new SendGridClient(apiKey);
     }
